@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## CloudTrace architecture
+- Keep evidence parsing in the pure client-safe `src/lib/artefacts.ts` module and test extraction rules independently; the application is intentionally browser-only with no login or remote evidence storage.
+- Share session evidence through `TraceProvider` in the root layout, with a dedicated file route for each workspace page; page reload intentionally discards user evidence for privacy.
