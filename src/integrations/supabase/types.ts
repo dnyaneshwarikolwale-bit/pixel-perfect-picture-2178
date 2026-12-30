@@ -207,6 +207,10 @@ export type Database = {
         Args: { p_id: string; p_workspace: string }
         Returns: undefined
       }
+      cloudtrace_copy_sample: {
+        Args: { p_id: string; p_workspace: string }
+        Returns: string
+      }
       cloudtrace_save_evidence: {
         Args: {
           p_evidence: Json

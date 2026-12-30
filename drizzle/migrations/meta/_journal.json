@@ -8,6 +8,13 @@
       "when": 1798614060590,
       "tag": "0000_create_cloudtrace_investigations",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798616257697,
+      "tag": "0001_add_cloudtrace_sample_copy",
+      "breakpoints": true
     }
   ]
 }
