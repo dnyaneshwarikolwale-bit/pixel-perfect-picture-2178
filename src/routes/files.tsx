@@ -7,5 +7,5 @@ export const Route = createFileRoute('/files')({
 });
 function Page() {
   const search = Route.useSearch(); const navigate = Route.useNavigate();
-  return <FilesPage query={search.q ?? ''} filter={search.filter ?? 'All statuses'} onQuery={q => void navigate({ to: '.', search: previous => ({ ...previous, q: q || undefined }), replace: true })} onFilter={filter => void navigate({ to: '.', search: previous => ({ ...previous, filter }), replace: true })} />;
+  return <FilesPage query={search.q ?? ''} filter={search.filter ?? 'All statuses'} onQuery={q => void navigate({ to: '.', search: previous => ({ ...(previous.filter ? { filter: previous.filter } : {}), ...(q ? { q } : {}) }), replace: true })} onFilter={filter => void navigate({ to: '.', search: previous => ({ ...previous, filter }), replace: true })} />;
 }
