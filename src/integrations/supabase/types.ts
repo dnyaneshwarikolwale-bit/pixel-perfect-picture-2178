@@ -14,13 +14,208 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      activity_logs: {
+        Row: {
+          action: string
+          created_at: string
+          event_time: string
+          file_name: string
+          id: string
+          investigation_id: string
+          service: string
+          source: string
+          source_line: number
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          event_time?: string
+          file_name: string
+          id?: string
+          investigation_id: string
+          service: string
+          source: string
+          source_line: number
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          event_time?: string
+          file_name?: string
+          id?: string
+          investigation_id?: string
+          service?: string
+          source?: string
+          source_line?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "activity_logs_investigation_id_fkey"
+            columns: ["investigation_id"]
+            isOneToOne: false
+            referencedRelation: "investigations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cloud_accounts: {
+        Row: {
+          created_at: string
+          device: string
+          email: string
+          id: string
+          investigation_id: string
+          last_sync: string
+          service: string
+          sync_folder: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          device?: string
+          email: string
+          id?: string
+          investigation_id: string
+          last_sync?: string
+          service: string
+          sync_folder?: string
+        }
+        Update: {
+          created_at?: string
+          device?: string
+          email?: string
+          id?: string
+          investigation_id?: string
+          last_sync?: string
+          service?: string
+          sync_folder?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cloud_accounts_investigation_id_fkey"
+            columns: ["investigation_id"]
+            isOneToOne: false
+            referencedRelation: "investigations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      findings: {
+        Row: {
+          created_at: string
+          file_name: string
+          id: string
+          investigation_id: string
+          last_seen: string
+          service: string
+          size: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          file_name: string
+          id?: string
+          investigation_id: string
+          last_seen?: string
+          service: string
+          size?: string
+          status: string
+        }
+        Update: {
+          created_at?: string
+          file_name?: string
+          id?: string
+          investigation_id?: string
+          last_seen?: string
+          service?: string
+          size?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "findings_investigation_id_fkey"
+            columns: ["investigation_id"]
+            isOneToOne: false
+            referencedRelation: "investigations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      investigations: {
+        Row: {
+          case_number: number
+          created_at: string
+          description: string
+          id: string
+          is_sample: boolean
+          last_hash: string
+          name: string
+          report_generated_at: string | null
+          report_text: string
+          sample_artefacts: NonNullable<Json>
+          sources: string[]
+          status: string
+          updated_at: string
+          warnings: string[]
+          workspace_key_hash: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          case_number?: number
+          created_at?: string
+          description?: string
+          id?: string
+          is_sample?: boolean
+          last_hash?: string
+          name?: string
+          report_generated_at?: string | null
+          report_text?: string
+          sample_artefacts?: NonNullable<Json>
+          sources?: string[]
+          status?: string
+          updated_at?: string
+          warnings?: string[]
+          workspace_key_hash?: string | null
+        }
+        Update: {
+          case_number?: number
+          created_at?: string
+          description?: string
+          id?: string
+          is_sample?: boolean
+          last_hash?: string
+          name?: string
+          report_generated_at?: string | null
+          report_text?: string
+          sample_artefacts?: NonNullable<Json>
+          sources?: string[]
+          status?: string
+          updated_at?: string
+          warnings?: string[]
+          workspace_key_hash?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      cloudtrace_clear_evidence: {
+        Args: { p_id: string; p_workspace: string }
+        Returns: undefined
+      }
+      cloudtrace_save_evidence: {
+        Args: {
+          p_evidence: Json
+          p_hash: string
+          p_id: string
+          p_workspace: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never

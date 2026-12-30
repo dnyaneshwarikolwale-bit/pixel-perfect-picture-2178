@@ -30,5 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## CloudTrace architecture
-- Keep evidence parsing in the pure client-safe `src/lib/artefacts.ts` module and test extraction rules independently; the application is intentionally browser-only with no login or remote evidence storage.
-- Share session evidence through `TraceProvider` in the root layout, with a dedicated file route for each workspace page; page reload intentionally discards user evidence for privacy.
+- Keep raw evidence parsing in the pure client-safe `src/lib/artefacts.ts` module; persist only extracted indicators through validated server functions so raw uploads are not sent to Cloud.
+- Use the root workspace query and `TraceProvider` for all investigation views; mutations invalidate that query so refresh and every page reflect saved database rows.
+- Private investigation access uses a server-generated, 256-bit HttpOnly partitioned cookie; hash it before querying and scope every server read/write to that workspace. Direct database access has no anon/authenticated grants; never expose capability tokens or hashes.
+- Global fictional seed data is immutable; analysis/reporting on it creates private investigations. Keep multi-table evidence changes transactional through service-role-only database functions.
